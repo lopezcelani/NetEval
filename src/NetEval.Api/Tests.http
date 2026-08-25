@@ -1,0 +1,97 @@
+@baseUrl = http://localhost:5000
+
+### List all products
+GET {{baseUrl}}/api/products
+
+### Get product by ID (Bug #3 - should work after fix)
+GET {{baseUrl}}/api/products/1
+
+### Get product that doesn't exist
+GET {{baseUrl}}/api/products/999
+
+### Create new product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "price": 49.99,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Create product with empty name (should fail with 400 after validation is wired)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": 29.99,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Create product with negative price (should fail with 400 after validation is wired)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Invalid Product",
+  "price": -10.00,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Create product with zero price (should fail with 400 after validation is wired)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Invalid Product 2",
+  "price": 0,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Update existing product
+PUT {{baseUrl}}/api/products/5
+Content-Type: application/json
+
+{
+  "name": "Countertop Microwave Oven (Updated)",
+  "price": 179.99,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Update product that doesn't exist
+PUT {{baseUrl}}/api/products/999
+Content-Type: application/json
+
+{
+  "name": "Does Not Exist",
+  "price": 10.00,
+  "category": "Kitchen",
+  "isAvailable": true
+}
+
+### Delete existing product
+DELETE {{baseUrl}}/api/products/20
+
+### Delete product that doesn't exist
+DELETE {{baseUrl}}/api/products/999
+
+### Search products by name (Bug #4 - should work after fix)
+GET {{baseUrl}}/api/products/search?name=Refrigerator
+
+### Search products by category
+GET {{baseUrl}}/api/products/search?category=Kitchen
+
+### Search products by name and category
+GET {{baseUrl}}/api/products/search?name=a&category=Laundry
+
+### Search for products that don't exist
+GET {{baseUrl}}/api/products/search?name=xyz123
+
+### Verify OpenAPI (if enabled)
+GET {{baseUrl}}/openapi/v1.json

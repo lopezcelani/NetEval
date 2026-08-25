@@ -1,0 +1,51 @@
+@page
+@model NetEval.Api.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+    Layout = "_Layout";
+}
+
+<div class="card">
+    <h2>Products (Razor Pages)</h2>
+    <p>This is an alternative using Razor Pages instead of vanilla HTML/JS.</p>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div style="color: #e74c3c; background: #fdecea; padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+        <thead>
+            <tr>
+                <th style="padding: 12px; text-align: left; background: #3498db; color: white;">ID</th>
+                <th style="padding: 12px; text-align: left; background: #3498db; color: white;">Name</th>
+                <th style="padding: 12px; text-align: left; background: #3498db; color: white;">Price</th>
+                <th style="padding: 12px; text-align: left; background: #3498db; color: white;">Category</th>
+                <th style="padding: 12px; text-align: left; background: #3498db; color: white;">Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                @foreach (var product in Model.Products)
+                {
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 12px;">@product.Id</td>
+                        <td style="padding: 12px;">@(string.IsNullOrEmpty(product.Name) ? "(empty)" : product.Name)</td>
+                        <td style="padding: 12px;">@product.Price.ToString("C")</td>
+                        <td style="padding: 12px;">@product.Category</td>
+                        <td style="padding: 12px;">@(product.IsAvailable ? "Yes" : "No")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="padding: 12px; text-align: center;">No products found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
